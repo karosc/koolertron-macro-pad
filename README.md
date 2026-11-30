@@ -25,8 +25,26 @@ workflow on GitHub and select **Run workflow**.
 | 4 | 5 | 6 |
 | 1 | 2 | 3 |
 
-Layers 0 and 1 use this layout. Layers 2 and 3 are transparent. To unlock Vial,
-hold **top-left + bottom-right** when prompted.
+Tap the center key for `5`. Hold it until layer 1 activates to use the VS Code
+shortcuts on the four keys immediately above, left, right and below it.
+Release the center key to return to the base layout.
+
+| Gesture on a direction key | VS Code action | Keystrokes sent |
+| --- | --- | --- |
+| Tap once | Focus the editor group in that direction | `Ctrl+K`, then `Ctrl+Arrow` |
+| Tap twice within 200 ms | Move the active editor to the group in that direction | `Ctrl+K`, then `Alt+Arrow` |
+
+In VS Code, bind each chord to its corresponding directional command. For
+left focus, the command ID is `workbench.action.focusLeftGroup`.
+
+A single tap waits for the double-tap window to close. The corner keys keep
+their base actions. Layers 2 and 3 are transparent.
+
+If Vial retains a saved layout after flashing, assign `LT(1, KC_5)` to the
+center of layer 0, leave the center of layer 1 transparent, and assign the four
+`Ed` direction keys from the Custom keycodes to the cross on layer 1.
+
+To unlock Vial, hold **top-left + bottom-right** when prompted.
 
 ## Build locally
 
