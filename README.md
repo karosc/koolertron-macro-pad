@@ -19,26 +19,55 @@ workflow on GitHub and select **Run workflow**.
 
 ## Layout
 
+The pad starts on **Windows (layer 0)**. Tap bottom-right to cycle through
+**Windows → VS Code → Excel → Windows**. Bottom-left cycles in reverse.
+The selected layer stays active after release.
+
+| Layer | Switch colors |
+| --- | --- |
+| 0 · Windows | All nine amber |
+| 1 · VS Code | Four direction keys blue, center orange, corners white |
+| 2 · Excel | All nine green |
+
+To change a switch color, edit its cell in the named 3×3 grid in
+[layers.h](keyboards/cmkb/c9_v2/layers.h). The rows match the pad as seen
+from above. For example, the middle cell of the first row under `[VS_CODE]`
+controls the up key. Use a QMK color such as `{RGB_RED}` or an RGB triplet
+such as `{255, 32, 0}`. To give a new keymap layer its own colors, add a grid
+under its layer name and rebuild.
+
+### Windows · amber base layer
+
 | Left | Center | Right |
 | --- | --- | --- |
-| Previous RGB effect | Next RGB effect | RGB on/off |
-| 4 | 5 | 6 |
-| 1 | 2 | 3 |
+| Screenshot · Win+Shift+S | Task Manager · Ctrl+Shift+Esc | Show desktop · Win+D |
+| File Explorer · Win+E | Task View · Win+Tab | Switch windows · Alt+Tab |
+| Previous layer | Toggle microphone · Win+Alt+K | Next layer |
 
-Tap the center key for `5`. Hold it until layer 1 activates to use the VS Code
-shortcuts on the four keys immediately above, left, right and below it.
-Release the center key to return to the base layout.
+The microphone shortcut works in supported Windows apps.
+
+### VS Code · layer 1
+
+The top-right switch inherits Show desktop from Windows. On layer 1, use the keys immediately above, left, right and below the center.
 
 | Gesture on a direction key | VS Code action | Keystrokes sent |
 | --- | --- | --- |
 | Tap once | Focus the editor group in that direction | `Ctrl+K`, then `Ctrl+Arrow` |
 | Tap twice within 200 ms | Move the active editor to the group in that direction | `Ctrl+K`, then `Alt+Arrow` |
 
+Tap **top-left** once to toggle a split within the current editor group
+(`Ctrl+K`, then `Ctrl+Alt+T`). Double-tap it to focus the other side of that
+split (`Ctrl+K`, then `Ctrl+Alt+R`). In Vial these are macros 8 and 9 on TD7.
+
+With layer 1 selected using the bottom-right key, tap the orange center key
+once for a single editor, twice for two columns, or three times for three
+columns. The dance sends one chord: `Ctrl+Alt+1`, `Ctrl+Alt+2`, or
+`Ctrl+Alt+3`, respectively. In Vial, its Any keycode is `0x5721` (TD33).
+
 In VS Code, bind each chord to its corresponding directional command. For
 left focus, the command ID is `workbench.action.focusLeftGroup`.
 
-A single tap waits for the double-tap window to close. The corner keys keep
-their base actions. Layers 2 and 3 are transparent.
+A single tap waits for the double-tap window to close.
 
 Both firmware images include these Tap Dances. In Vial, Tap Dance entries 0–3
 are up, left, right and down. Each uses two consecutive macros (0–7), with
@@ -46,6 +75,26 @@ focus first and move second. The firmware installs them when it initializes
 the layout. You can edit them in Vial and your edits persist across restarts.
 Save your current Vial layout before flashing if you want to keep a copy.
 Restoring an older layout can replace these defaults.
+
+### Excel · green layer
+
+Read each cell as single / double / triple tap.
+
+| Left | Center | Right |
+| --- | --- | --- |
+| Highlight duplicates | Custom sort / Sort ascending / Sort descending | New window |
+| Filter / Clear filters | Wrap text / Merge cells | Freeze panes |
+| Previous layer | Text to Columns / Delete | Next layer |
+
+These shortcuts target English-language Excel for Windows. Ribbon commands
+tap and release Alt, then tap each letter (10 ms keypresses, 10 ms gaps).
+Delete sends Ctrl+minus. The sort key waits for the tap sequence to finish
+before sending exactly one command.
+
+In Vial, entries TD4–TD6 are the Filter, Wrap and Text to Columns pairs.
+Their individual actions are available under Custom. The three-way Sort dance
+is compiled into the firmware. To reassign it in Vial, use Any with
+`0x5720` (TD32).
 
 To unlock Vial, hold **top-left + bottom-right** when prompted.
 

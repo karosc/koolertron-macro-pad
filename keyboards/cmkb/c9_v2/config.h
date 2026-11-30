@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #pragma once
 
-#define DYNAMIC_KEYMAP_LAYER_COUNT 4
+#define DYNAMIC_KEYMAP_LAYER_COUNT 3
 
 // Bootmagic uses the middle-right key.
 #define BOOTMAGIC_ROW 1
@@ -15,6 +15,7 @@
 #define WEAR_LEVELING_EFL_FIRST_SECTOR 120
 
 // PA8 drives the GRB LED chain via TIM1 channel 1.
+#define RGB_MATRIX_DEFAULT_MODE RGB_MATRIX_CUSTOM_LAYER_COLORS
 #define RGB_MATRIX_LED_COUNT 9
 #define WS2812_PWM_DRIVER PWMD1
 #define WS2812_PWM_CHANNEL 1

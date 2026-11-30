@@ -21,6 +21,7 @@ git -C "$build_root/qmk" remote add origin https://github.com/vial-kb/vial-qmk.g
 git -C "$build_root/qmk" fetch --depth 1 origin "$upstream_commit"
 git -C "$build_root/qmk" checkout --detach FETCH_HEAD
 git -C "$build_root/qmk" apply "$package_root/tools/patches/vial-reset-hooks.patch"
+git -C "$build_root/qmk" apply "$package_root/tools/patches/vial-extra-tap-dances.patch"
 git -C "$build_root/qmk" submodule update --init --depth 1 lib/chibios lib/chibios-contrib lib/printf lib/lufa
 mkdir -p "$build_root/qmk/keyboards/cmkb"
 cp -R "$package_root/keyboards/cmkb/c9_v2" "$build_root/qmk/keyboards/cmkb/"

@@ -3,6 +3,20 @@
     "vendorId": "0x1A33",
     "productId": "0xA13C",
     "matrix": {"rows": 3, "cols": 3},
+    "customKeycodes": [
+        {"name": "XL Highlight duplicates", "title": "Excel: Highlight duplicates", "shortName": "Dups"},
+        {"name": "XL New workbook window", "title": "Excel: New workbook window", "shortName": "New Win"},
+        {"name": "XL Freeze panes", "title": "Excel: Freeze panes", "shortName": "Freeze"},
+        {"name": "XL Filter", "title": "Excel: Filter", "shortName": "Filter"},
+        {"name": "XL Clear filters", "title": "Excel: Clear filters", "shortName": "Clear F"},
+        {"name": "XL Wrap text", "title": "Excel: Wrap text", "shortName": "Wrap"},
+        {"name": "XL Merge cells", "title": "Excel: Merge cells", "shortName": "Merge"},
+        {"name": "XL Text to Columns", "title": "Excel: Text to Columns", "shortName": "Columns"},
+        {"name": "XL Delete cells", "title": "Excel: Delete cells", "shortName": "Delete"},
+        {"name": "XL Custom sort", "title": "Excel: Custom sort", "shortName": "Sort"},
+        {"name": "XL Sort ascending", "title": "Excel: Sort ascending", "shortName": "Sort Asc"},
+        {"name": "XL Sort descending", "title": "Excel: Sort descending", "shortName": "Sort Desc"}
+    ],
     "layouts": {
         "keymap": [
             ["0,0", "0,1", "0,2"],

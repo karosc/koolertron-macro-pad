@@ -1,0 +1,21 @@
+--- a/quantum/vial.c
++++ b/quantum/vial.c
+@@ -544,6 +544,17 @@
++#ifdef VIAL_EXTRA_TAP_DANCE_ENTRIES
++extern tap_dance_action_t vial_extra_tap_dance_actions[VIAL_EXTRA_TAP_DANCE_ENTRIES];
++#else
++#define VIAL_EXTRA_TAP_DANCE_ENTRIES 0
++#endif
++
+ uint16_t tap_dance_count(void) {
+-    return VIAL_TAP_DANCE_ENTRIES;
++    return VIAL_TAP_DANCE_ENTRIES + VIAL_EXTRA_TAP_DANCE_ENTRIES;
+ }
+ 
+ tap_dance_action_t* tap_dance_get(uint16_t tap_dance_idx) {
++#if VIAL_EXTRA_TAP_DANCE_ENTRIES > 0
++    if (tap_dance_idx >= VIAL_TAP_DANCE_ENTRIES && tap_dance_idx < tap_dance_count()) {
++        return &vial_extra_tap_dance_actions[tap_dance_idx - VIAL_TAP_DANCE_ENTRIES];
++    }
++#endif
+     if (tap_dance_idx >= VIAL_TAP_DANCE_ENTRIES)
