@@ -1,0 +1,23 @@
+name: Build firmware
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    container: ghcr.io/qmk/qmk_cli@sha256:b7d7fa8fb4432b569931de5ad59098cb788f440ed61a62c5126746b71aee0f4a
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build default and Vial firmware
+        run: bash tools/build.sh
+      - name: Upload UF2 files
+        uses: actions/upload-artifact@v4
+        with:
+          name: cmkb-c9-v2-firmware
+          path: build-work/artifacts/*.uf2
+          if-no-files-found: error

@@ -1,0 +1,13 @@
+{
+    "name": "CMKB C9 v2 Experimental",
+    "vendorId": "0x1A33",
+    "productId": "0xA13C",
+    "matrix": {"rows": 3, "cols": 3},
+    "layouts": {
+        "keymap": [
+            ["0,0", "0,1", "0,2"],
+            ["1,0", "1,1", "1,2"],
+            ["2,0", "2,1", "2,2"]
+        ]
+    }
+}
