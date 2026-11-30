@@ -3,12 +3,6 @@
     "vendorId": "0x1A33",
     "productId": "0xA13C",
     "matrix": {"rows": 3, "cols": 3},
-    "customKeycodes": [
-        {"name": "EditorUp", "title": "Tap to focus up, double tap to move editor up", "shortName": "Ed Up"},
-        {"name": "EditorLeft", "title": "Tap to focus left, double tap to move editor left", "shortName": "Ed Left"},
-        {"name": "EditorRight", "title": "Tap to focus right, double tap to move editor right", "shortName": "Ed Right"},
-        {"name": "EditorDown", "title": "Tap to focus down, double tap to move editor down", "shortName": "Ed Down"}
-    ],
     "layouts": {
         "keymap": [
             ["0,0", "0,1", "0,2"],

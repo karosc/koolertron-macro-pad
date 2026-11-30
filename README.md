@@ -40,9 +40,12 @@ left focus, the command ID is `workbench.action.focusLeftGroup`.
 A single tap waits for the double-tap window to close. The corner keys keep
 their base actions. Layers 2 and 3 are transparent.
 
-If Vial retains a saved layout after flashing, assign `LT(1, KC_5)` to the
-center of layer 0, leave the center of layer 1 transparent, and assign the four
-`Ed` direction keys from the Custom keycodes to the cross on layer 1.
+Both firmware images include these Tap Dances. In Vial, Tap Dance entries 0–3
+are up, left, right and down. Each uses two consecutive macros (0–7), with
+focus first and move second. The firmware installs them when it initializes
+the layout. You can edit them in Vial and your edits persist across restarts.
+Save your current Vial layout before flashing if you want to keep a copy.
+Restoring an older layout can replace these defaults.
 
 To unlock Vial, hold **top-left + bottom-right** when prompted.
 

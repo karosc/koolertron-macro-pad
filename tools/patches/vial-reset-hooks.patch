@@ -1,0 +1,20 @@
+--- a/quantum/dynamic_keymap.c
++++ b/quantum/dynamic_keymap.c
+@@ -116,3 +116,6 @@
++__attribute__((weak)) void dynamic_keymap_reset_user(void) {}
++__attribute__((weak)) void dynamic_keymap_macro_reset_user(void) {}
++
+ void dynamic_keymap_reset(void) {
+ #ifdef VIAL_ENABLE
+     /* temporarily unlock the keyboard so we can set hardcoded QK_BOOT keycode */
+@@ -180,3 +183,5 @@
++    dynamic_keymap_reset_user();
++
+ #ifdef VIAL_ENABLE
+     /* re-lock the keyboard */
+     vial_unlocked = vial_unlocked_prev;
+@@ -234,3 +239,4 @@
+     nvm_dynamic_keymap_macro_erase();
+     nvm_dynamic_keymap_macro_reset();
++    dynamic_keymap_macro_reset_user();
+ }

@@ -4,10 +4,11 @@
 enum layer_names { BASE, VS_CODE };
 
 enum editor_keys {
-    EDITOR_UP = QK_KB_0,
+    EDITOR_UP,
     EDITOR_LEFT,
     EDITOR_RIGHT,
-    EDITOR_DOWN
+    EDITOR_DOWN,
+    EDITOR_DIRECTION_COUNT
 };
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
@@ -17,9 +18,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_1,    KC_2,    KC_3
     ),
     [VS_CODE] = LAYOUT_ortho_3x3(
-        _______,     EDITOR_UP,   _______,
-        EDITOR_LEFT, _______,     EDITOR_RIGHT,
-        _______,     EDITOR_DOWN, _______
+        _______,         TD(EDITOR_UP),   _______,
+        TD(EDITOR_LEFT), _______,         TD(EDITOR_RIGHT),
+        _______,         TD(EDITOR_DOWN), _______
     ),
     [2] = LAYOUT_ortho_3x3(
         _______, _______, _______,
@@ -33,48 +34,19 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     )
 };
 
-#define EDITOR_DOUBLE_TAP_MS 200
-
-static uint8_t pending_arrow = KC_NO;
-static uint16_t first_press_time;
-
-static void send_editor_chord(uint8_t arrow, bool move) {
+#ifndef VIAL_ENABLE
+static void editor_dance_finished(tap_dance_state_t *state, void *user_data) {
+    uint8_t arrow = (uintptr_t)user_data;
     tap_code16(C(KC_K));
-    tap_code16(move ? A(arrow) : C(arrow));
+    tap_code16(state->count == 1 ? C(arrow) : A(arrow));
 }
 
-static void finish_single_tap(void) {
-    if (pending_arrow != KC_NO) {
-        send_editor_chord(pending_arrow, false);
-        pending_arrow = KC_NO;
-    }
-}
+#define EDITOR_DANCE(arrow) { .fn.on_dance_finished = editor_dance_finished, .user_data = (void *)(uintptr_t)(arrow) }
 
-bool process_record_user(uint16_t keycode, keyrecord_t *record) {
-    static const uint8_t arrows[] = {KC_UP, KC_LEFT, KC_RIGHT, KC_DOWN};
-    bool editor_key = keycode >= EDITOR_UP && keycode <= EDITOR_DOWN;
-    if (!record->event.pressed) {
-        return !editor_key;
-    }
-    if (!editor_key) {
-        finish_single_tap();
-        return true;
-    }
-
-    uint8_t arrow = arrows[keycode - EDITOR_UP];
-    if (pending_arrow == arrow && timer_elapsed(first_press_time) < EDITOR_DOUBLE_TAP_MS) {
-        pending_arrow = KC_NO;
-        send_editor_chord(arrow, true);
-    } else {
-        finish_single_tap();
-        pending_arrow = arrow;
-        first_press_time = timer_read();
-    }
-    return false;
-}
-
-void matrix_scan_user(void) {
-    if (pending_arrow != KC_NO && timer_elapsed(first_press_time) >= EDITOR_DOUBLE_TAP_MS) {
-        finish_single_tap();
-    }
-}
+tap_dance_action_t tap_dance_actions[] = {
+    [EDITOR_UP]    = EDITOR_DANCE(KC_UP),
+    [EDITOR_LEFT]  = EDITOR_DANCE(KC_LEFT),
+    [EDITOR_RIGHT] = EDITOR_DANCE(KC_RIGHT),
+    [EDITOR_DOWN]  = EDITOR_DANCE(KC_DOWN)
+};
+#endif
